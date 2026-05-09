@@ -1,0 +1,26 @@
+// ListenRequest.proto — Unified control plane request for the Universal Agent Protocol (UAP).
+syntax = "proto3";
+
+package uap.v1;
+
+import "google/protobuf/empty.proto";
+import "SessionAcceptance.proto";
+
+option java_package = "me.hsgamer.teststate.uap.v1";
+option java_multiple_files = true;
+
+// ListenRequest is the Agent-to-Hub envelope for the unified control stream.
+message ListenRequest {
+  // Multiplexed control plane events.
+  oneof event {
+    // Initial signal to Hub that Agent is ready to receive data.
+    google.protobuf.Empty ready = 1;
+
+    // Response to a session proposal.
+    SessionAcceptance session_acceptance = 2;
+  }
+
+
+
+
+}

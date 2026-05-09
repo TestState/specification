@@ -1,0 +1,25 @@
+// Payload.proto — Modular test artifact or script for the Universal Agent Protocol (UAP).
+syntax = "proto3";
+
+package uap.v1;
+
+import "google/protobuf/struct.proto";
+import "Attachment.proto";
+
+
+option java_package = "me.hsgamer.teststate.uap.v1";
+option java_multiple_files = true;
+
+// Payload represents a polymorphic test artifact or script.
+// A single payload (e.g., a test project) is represented by
+// its content via the attachment field.
+message Payload {
+  // A format identifier for the content (e.g., "selenium-side", "playwright-py").
+  string type = 1;
+
+  // The actual file that makes up the payload.
+  Attachment attachment = 2;
+
+  // Optional metadata associated with this specific payload.
+  google.protobuf.Struct metadata = 3;
+}

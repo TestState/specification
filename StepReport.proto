@@ -1,0 +1,25 @@
+// StepReport.proto — Standardized step-level reporting for the Universal Agent Protocol (UAP) jobs.
+syntax = "proto3";
+
+package uap.v1;
+
+import "Summary.proto";
+import "StepStatus.proto";
+
+option java_package = "me.hsgamer.teststate.uap.v1";
+option java_multiple_files = true;
+
+// StepReport represents the outcome of a single test step.
+message StepReport {
+  // A name for the test step.
+  string name = 1;
+
+  // The final status of this specific step.
+  StepStatus status = 2;
+
+  // Detailed summary of the step execution.
+  Summary summary = 3;
+
+  // Optional nested sub-steps.
+  repeated StepReport steps = 4;
+}

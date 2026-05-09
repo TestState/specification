@@ -1,0 +1,18 @@
+// TestInit.proto — Test configuration for the Universal Agent Protocol (UAP).
+syntax = "proto3";
+
+package uap.v1;
+
+import "Payload.proto";
+
+option java_package = "me.hsgamer.teststate.uap.v1";
+option java_multiple_files = true;
+
+// TestInit is the initial configuration sent by the Hub to start a test session.
+message TestInit {
+  // The primary format to execute from the payloads list.
+  string test_type = 1;
+
+  // The collection of test projects, configurations, and data.
+  repeated Payload payloads = 2;
+}

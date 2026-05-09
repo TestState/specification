@@ -1,0 +1,27 @@
+// TestResult.proto — Final test outcome for the Universal Agent Protocol (UAP) test tests.
+syntax = "proto3";
+
+package uap.v1;
+
+import "TestStatus.proto";
+import "StepReport.proto";
+import "Summary.proto";
+import "Attachment.proto";
+
+option java_package = "me.hsgamer.teststate.uap.v1";
+option java_multiple_files = true;
+
+// TestResult is the final outcome of an execution session.
+message TestResult {
+  // Final status of the test execution.
+  TestStatus status = 1;
+
+  // Detailed step-by-step reporting for the test.
+  repeated StepReport reports = 2;
+
+  // Summary information for the entire session.
+  Summary summary = 3;
+
+  // Rich data captured during the session (e.g., screenshots).
+  repeated Attachment attachments = 4;
+}
